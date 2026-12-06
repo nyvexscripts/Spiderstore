@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { MessageCircle, ShoppingBag } from "lucide-react"
+import { ShoppingBag } from "lucide-react"
 import { AuthButton } from "@/components/auth-button"
 import { Button } from "@/components/ui/button"
 import { LogoMark } from "@/components/mark"
@@ -42,24 +42,6 @@ export function SiteHeader() {
           })}
         </nav>
         <div className="flex items-center gap-2">
-          <Button
-            nativeButton={false}
-            render={<Link href="/conectar" data-magnet />}
-            className="hidden h-10 rounded-full bg-gold px-4 font-display text-[12px] tracking-[0.16em] text-white uppercase shadow-[0_0_24px_rgba(225,6,0,0.4)] will-change-transform md:inline-flex"
-          >
-            <span className="mr-2 size-1.5 rounded-full bg-white shadow-[0_0_8px_#fff]" />
-            Connect
-          </Button>
-          <Button
-            nativeButton={false}
-            render={<Link href="/conectar" data-magnet />}
-            size="icon"
-            variant="outline"
-            className="size-10 rounded-full border-gold/40 bg-gold text-white will-change-transform md:hidden"
-            aria-label="Connect"
-          >
-            <MessageCircle />
-          </Button>
           <Button
             type="button"
             size="icon"

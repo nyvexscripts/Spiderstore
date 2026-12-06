@@ -7,7 +7,6 @@ import { cn } from "cn"
 const tabs = [
   { href: "/", label: "Lobby", icon: "⌂", accent: "#e10600" },
   { href: "/fivem", label: "FiveM", icon: "🥊", accent: "#e10600" },
-  { href: "/conectar", label: "Connect", icon: "🕸", accent: "#ffffff" },
   { href: "/api/auth/login", label: "Login", icon: "◎", accent: "#ffffff" },
 ]
 
@@ -15,7 +14,7 @@ export function MobileNav() {
   const path = usePathname()
   return (
     <nav className="fixed inset-x-[10px] bottom-[10px] z-40 rounded-[22px] border border-white/10 bg-[rgba(10,10,14,0.88)] p-1 backdrop-blur-[14px] md:hidden">
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-3">
         {tabs.map((tab) => {
           const active = tab.href === "/" ? path === "/" : path === tab.href || path.startsWith(`${tab.href}/`)
           return (
