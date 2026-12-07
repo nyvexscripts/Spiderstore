@@ -118,17 +118,21 @@ export function Providers({
           const res = await fetch("/api/checkout", { method: "POST" })
           const data = (await res.json()) as CheckoutResult & { error?: string }
           if (!res.ok) throw new Error(data.error || "No se pudo abrir el pago.")
-          if (data.mode === "demo" && data.orderId) {
-            const previous = JSON.parse(localStorage.getItem("nx-orders") || "[]") as unknown[]
-            previous.unshift({
-              id: data.orderId,
+          if (cart?.lines.length) {
+            const record = {
+              id: data.orderId || "PAGO",
               at: new Date().toISOString(),
-              total: data.total,
-              currency: data.currency,
-              lines: data.lines,
-              demo: true,
-            })
-            localStorage.setItem("nx-orders", JSON.stringify(previous.slice(0, 20)))
+              total: data.total ?? cart.total,
+              currency: data.currency ?? cart.currency,
+              lines: data.lines ?? cart.lines,
+              demo: data.mode === "demo",
+            }
+            localStorage.setItem("nx-pending", JSON.stringify(record))
+            if (data.mode === "demo" && data.orderId) {
+              const previous = JSON.parse(localStorage.getItem("nx-orders") || "[]") as unknown[]
+              previous.unshift(record)
+              localStorage.setItem("nx-orders", JSON.stringify(previous.slice(0, 20)))
+            }
           }
           window.location.href = data.url
         } catch (error) {

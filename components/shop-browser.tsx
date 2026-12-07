@@ -119,11 +119,9 @@ export function ShopBrowser({
       </div>
 
       {shown.length === 0 ? (
-        <p className="mx-auto max-w-6xl px-4 py-16 text-ash">
-          {products.length === 0
-            ? "Sin paquetes aquí todavía. Confirma Publish con TEBEX_PUBLIC_TOKEN, y en Tebex deja cada package Enabled y dentro de una categoría."
-            : "Nada con ese nombre en esta puerta."}
-        </p>
+        products.length === 0 ? null : (
+          <p className="mx-auto max-w-6xl px-4 py-16 text-ash">Nada con ese nombre en esta puerta.</p>
+        )
       ) : (
         <ul className="mx-auto mt-6 grid max-w-6xl grid-cols-2 gap-3 px-4 md:grid-cols-3 xl:grid-cols-4">
           {shown.slice(0, visible).map((product) => (
